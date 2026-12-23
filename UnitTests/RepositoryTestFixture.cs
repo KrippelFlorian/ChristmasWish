@@ -46,31 +46,35 @@ public class RepositoryTestFixture : RepositoryTestFixtureBase<ApplicationDbCont
         {
             new Child()
             {
-                Name    = "Maxi",
-                Age     = 5,
-                Gender  = "m",
-                Address = "Musterstrasse 3"
+                FirstName = "Maxi",
+                LastName  = "Musterkind",
+                Age       = 5,
+                Gender    = "M",
+                Address   = "Musterstrasse 3, 4020 Linz"
             },
             new Child()
             {
-                Name    = "Anna",
-                Age     = 4,
-                Gender  = "w",
-                Address = "Mustergasse 5"
+                FirstName = "Anna",
+                LastName  = "Braun",
+                Age       = 4,
+                Gender    = "W",
+                Address   = "Mustergasse 5, 4030 Linz"
             },
             new Child()
             {
-                Name    = "Eva",
-                Age     = 6,
-                Gender  = "w",
-                Address = "Himmelstrasse 17"
+                FirstName = "Eva",
+                LastName  = "Himmel",
+                Age       = 6,
+                Gender    = "W",
+                Address   = "Himmelstrasse 17, 4040 Linz"
             },
             new Child()
             {
-                Name    = "Adam",
-                Age     = 6,
-                Gender  = "m",
-                Address = "Hoelle 9"
+                FirstName = "Adam",
+                LastName  = "Hoeller",
+                Age       = 6,
+                Gender    = "M",
+                Address   = "Hoelle 9, 4050 Linz"
             }
         };
 
