@@ -1,0 +1,4 @@
+5;M;Wintergasse 3, 4040 Linz
+10.12.2022;Vor der Haustuer
+Lego;sehr wichtig
+Teddybaer;normal
