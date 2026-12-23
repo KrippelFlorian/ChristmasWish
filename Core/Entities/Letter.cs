@@ -17,4 +17,6 @@ public class Letter : EntityObject
     public string Location { get; set; } = string.Empty;
 
     public ICollection<Wish> Wishes { get; set; } = new List<Wish>();
+
+    public string DisplayText => $"{Child?.DisplayName} - {Date:dd.MM.yyyy} ({Location})";
 }

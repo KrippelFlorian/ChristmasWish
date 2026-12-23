@@ -22,4 +22,6 @@ public class Child : EntityObject
     public string Address { get; set; } = string.Empty;
 
     public ICollection<Letter> Letters { get; set; } = new List<Letter>();
+
+    public string DisplayName => $"{FirstName} {LastName}";
 }

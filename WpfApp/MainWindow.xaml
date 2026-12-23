@@ -1,0 +1,194 @@
+<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ChristmasWish - Wunschverwaltung" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Weihnachtswunsch-Verwaltung"
+                   FontSize="22" FontWeight="Bold" Margin="8"
+                   Foreground="#B22222" />
+
+        <!-- TabControl -->
+        <TabControl Grid.Row="1" Margin="4">
+
+            <!-- Tab: Kinder -->
+            <TabItem Header="Kinder">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="300" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Children list -->
+                    <DataGrid Grid.Column="0" x:Name="DgChildren" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionChanged="DgChildren_SelectionChanged"
+                              Margin="0,0,8,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Vorname" Binding="{Binding FirstName}" Width="*" />
+                            <DataGridTextColumn Header="Nachname" Binding="{Binding LastName}" Width="*" />
+                            <DataGridTextColumn Header="Alter" Binding="{Binding Age}" Width="60" />
+                            <DataGridTextColumn Header="Geschlecht" Binding="{Binding Gender}" Width="80" />
+                            <DataGridTextColumn Header="Adresse" Binding="{Binding Address}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Edit panel -->
+                    <StackPanel Grid.Column="1">
+                        <GroupBox Header="Kind bearbeiten" Padding="8">
+                            <StackPanel>
+                                <Label Content="Vorname:" />
+                                <TextBox x:Name="TbFirstName" />
+                                <Label Content="Nachname:" />
+                                <TextBox x:Name="TbLastName" />
+                                <Label Content="Alter:" />
+                                <TextBox x:Name="TbAge" />
+                                <Label Content="Geschlecht:" />
+                                <ComboBox x:Name="CbGender">
+                                    <ComboBoxItem Content="M" />
+                                    <ComboBoxItem Content="W" />
+                                </ComboBox>
+                                <Label Content="Adresse:" />
+                                <TextBox x:Name="TbAddress" />
+
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button Content="Neu" Click="BtnNewChild_Click" />
+                                    <Button Content="Speichern" Click="BtnSaveChild_Click" />
+                                    <Button Content="Loeschen" Click="BtnDeleteChild_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab: Briefe -->
+            <TabItem Header="Briefe">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Filter -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Label Content="Kind:" />
+                        <ComboBox x:Name="CbLetterChild" Width="200"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectionChanged="CbLetterChild_SelectionChanged" />
+                        <Button Content="Alle anzeigen" Click="BtnShowAllLetters_Click" Margin="8,4" />
+                    </StackPanel>
+
+                    <!-- Letters list -->
+                    <DataGrid Grid.Row="1" x:Name="DgLetters" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionChanged="DgLetters_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Kind" Binding="{Binding Child.DisplayName}" Width="*" />
+                            <DataGridTextColumn Header="Datum" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="100" />
+                            <DataGridTextColumn Header="Ablageort" Binding="{Binding Location}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Edit panel -->
+                    <GroupBox Grid.Row="2" Header="Brief bearbeiten" Padding="8" Margin="0,8,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Kind:" />
+                                <ComboBox x:Name="CbNewLetterChild" Width="200"
+                                          DisplayMemberPath="DisplayName" />
+                                <Label Content="Datum:" />
+                                <DatePicker x:Name="DpLetterDate" Margin="4" />
+                                <Label Content="Ablageort:" />
+                                <TextBox x:Name="TbLetterLocation" Width="150" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="Neu" Click="BtnNewLetter_Click" />
+                                <Button Content="Speichern" Click="BtnSaveLetter_Click" />
+                                <Button Content="Loeschen" Click="BtnDeleteLetter_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab: Wuensche -->
+            <TabItem Header="Wuensche">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Filter -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Label Content="Kind:" />
+                        <ComboBox x:Name="CbWishChild" Width="200"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectionChanged="CbWishChild_SelectionChanged" />
+                        <Button Content="Alle anzeigen" Click="BtnShowAllWishes_Click" Margin="8,4" />
+                    </StackPanel>
+
+                    <!-- Wishes list -->
+                    <DataGrid Grid.Row="1" x:Name="DgWishes" AutoGenerateColumns="False"
+                              IsReadOnly="True" SelectionChanged="DgWishes_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Kind" Binding="{Binding Letter.Child.DisplayName}" Width="*" />
+                            <DataGridTextColumn Header="Wunsch" Binding="{Binding WishText}" Width="*" />
+                            <DataGridTextColumn Header="Prioritaet" Binding="{Binding Priority}" Width="120" />
+                            <DataGridTextColumn Header="Brief vom" Binding="{Binding Letter.Date, StringFormat=dd.MM.yyyy}" Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Edit panel -->
+                    <GroupBox Grid.Row="2" Header="Wunsch bearbeiten" Padding="8" Margin="0,8,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Content="Brief:" />
+                                <ComboBox x:Name="CbWishLetter" Width="250"
+                                          DisplayMemberPath="DisplayText" />
+                                <Label Content="Wunsch:" />
+                                <TextBox x:Name="TbWishText" Width="200" />
+                                <Label Content="Prioritaet:" />
+                                <TextBox x:Name="TbWishPriority" Width="120" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="Neu" Click="BtnNewWish_Click" />
+                                <Button Content="Speichern" Click="BtnSaveWish_Click" />
+                                <Button Content="Loeschen" Click="BtnDeleteWish_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab: Uebersicht -->
+            <TabItem Header="Uebersicht">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0" Content="Aktualisieren" Click="BtnRefreshOverview_Click"
+                            HorizontalAlignment="Left" Margin="4" />
+
+                    <TreeView Grid.Row="1" x:Name="TvOverview" Margin="0,8,0,0">
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="True" />
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                    </TreeView>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
